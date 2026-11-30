@@ -41,7 +41,7 @@
     "yaml": "^2.9.0"
   },
   "devDependencies": {
-    "@astrojs/starlight": "^0.42.6",
+    "@astrojs/starlight": "^0.43.2",
     "@eslint/js": "^10.0.1",
     "astro": "^7.4.13",
     "eslint": "^10.13.0",
