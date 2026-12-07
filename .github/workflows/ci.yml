@@ -28,7 +28,7 @@ jobs:
   actionlint:
     permissions:
       contents: read
-    uses: modeled-information-format/.github/.github/workflows/reusable-actionlint.yml@c72b3fae829318990ba3da9b9d5ea0671ac5151f
+    uses: modeled-information-format/.github/.github/workflows/reusable-actionlint.yml@ce96285029d0da7308e6d3c1e39a6922a99bf374
 
   # ── Security gates ────────────────────────────────────────────────────────
   secrets:
