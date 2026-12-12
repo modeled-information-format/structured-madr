@@ -46,7 +46,7 @@ jobs:
       contents: read
       actions: read
       packages: read
-    uses: modeled-information-format/.github/.github/workflows/reusable-sast-codeql.yml@c72b3fae829318990ba3da9b9d5ea0671ac5151f
+    uses: modeled-information-format/.github/.github/workflows/reusable-sast-codeql.yml@0d1d922afecafee20f87cd6784ed708c58c82c29
     with:
       languages: 'javascript-typescript,actions'
 
