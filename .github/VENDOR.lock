@@ -1,12 +1,12 @@
 {
-  "source": "https://mif-spec.dev/schema/1.4.2/",
-  "mifSpecVersion": "1.4.2",
-  "note": "Vendored verbatim from the immutable MIF 1.4.2 release mirror; consumer-only. CI vendor-check fails if any file drifts from sha256, or if .github/config.yml's mifVersion disagrees with mifSpecVersion.",
+  "source": "https://mif-spec.dev/schema/1.5.0/",
+  "mifSpecVersion": "1.5.0",
+  "note": "Vendored verbatim from the immutable MIF 1.5.0 release mirror; consumer-only. CI vendor-check fails if any file drifts from sha256, or if .github/config.yml's mifVersion disagrees with mifSpecVersion.",
   "files": [
     {
       "path": ".github/schema/mif.schema.json",
       "upstream": "mif.schema.json",
-      "sha256": "71063262aa5fb3b46ff1cb09c5371b87edcfa97c278aa5ff41f862478b130547",
+      "sha256": "095e9ddab88ed538d45b57db50c733cd6aef8648c7e92a56fe3ba4627e7b23fc",
       "verbatim": true
     },
     {

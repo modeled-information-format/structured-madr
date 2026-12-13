@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **[MIF Compliance]**: the vendor pin moved from MIF 1.4.2 to **1.5.0**.
+  `mif.schema.json` is re-vendored from the immutable
+  `https://mif-spec.dev/schema/1.5.0/` mirror and `config.yml` `mifVersion` is
+  1.5.0; the other vendored files are byte-identical. In MIF 1.5.0 an ontology
+  reference's `version` may be the word `latest`, the version of the definition
+  loaded for that id, so `mode: mif` accepts it.
+
 ## [2.0.0] - 2026-10-08
 
 This release is breaking for consumers of `mode: mif`: projected concept `@id`s
