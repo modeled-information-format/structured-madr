@@ -56,6 +56,7 @@
       "astro": "$astro"
     },
     "postcss-selector-parser": "^7.1.6",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
