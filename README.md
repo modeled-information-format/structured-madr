@@ -42,6 +42,7 @@ Structured MADR addresses these gaps while remaining fully human-readable and co
 
 ```bash
 curl -O https://raw.githubusercontent.com/modeled-information-format/structured-madr/main/templates/template.md
+mkdir -p docs/decisions
 mv template.md docs/decisions/0001-your-decision.md
 ```
 

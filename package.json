@@ -11,8 +11,8 @@
     "generate:spec": "node scripts/generate-spec-pages.mjs",
     "validate": "node src/validate.js",
     "validate:self": "INPUT_PATH=docs/adr INPUT_PATTERN='ADR-*.md' node src/validate.js",
-    "validate:mif": "node .github/bin/mif-validate.js --pattern 'ADR-*.md'",
-    "test:mif": "node .github/test/profiles.test.mjs",
+    "validate:mif": "node .github/bin/mif-validate.js",
+    "test:mif": "node .github/test/profiles.test.mjs && node .github/test/index-skip.test.mjs",
     "test": "node --test src/**/*.test.js",
     "lint": "eslint src/"
   },
