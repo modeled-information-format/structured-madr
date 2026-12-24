@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so its projected MIF `@id` is the same as before the move. `npm run
   validate:self` validates them.
 
+- **[MIF Compliance]**: the authoring hook `check-adr-mif.sh` skips a file
+  named `README.md` under `adrPath`. A folder index is not a record.
+
 ### Added
 
 - **[Repository]**: `SECURITY.md`, `.editorconfig`, a markdownlint
