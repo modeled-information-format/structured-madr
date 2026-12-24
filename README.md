@@ -5,14 +5,14 @@
 
 # Structured MADR
 
-**Machine-Readable Architectural Decision Records for the AI Era**
-
-Structured MADR is an extension of [MADR](https://adr.github.io/madr/) (Markdown Architectural Decision Records) that adds YAML frontmatter for machine-readable metadata, comprehensive option analysis with risk assessments, and required audit sections for compliance tracking.
-
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Specification](https://img.shields.io/badge/spec-1.0.0-purple.svg)](SPECIFICATION.md)
 [![CI](https://github.com/modeled-information-format/structured-madr/actions/workflows/ci.yml/badge.svg)](https://github.com/modeled-information-format/structured-madr/actions/workflows/ci.yml)
+
+**Machine-Readable Architectural Decision Records for the AI Era.**
+
+Structured MADR is an extension of [MADR](https://adr.github.io/madr/) (Markdown Architectural Decision Records) that adds YAML frontmatter for machine-readable metadata, comprehensive option analysis with risk assessments, and required audit sections for compliance tracking.
 
 ## Why Structured MADR?
 
@@ -42,7 +42,8 @@ Structured MADR addresses these gaps while remaining fully human-readable and co
 
 ```bash
 curl -O https://raw.githubusercontent.com/modeled-information-format/structured-madr/main/templates/template.md
-mv template.md docs/adr/0001-your-decision.md
+mkdir -p docs/decisions
+mv template.md docs/decisions/0001-your-decision.md
 ```
 
 ### 2. Fill in the Frontmatter
@@ -97,7 +98,7 @@ After implementation, add audit entries to track compliance:
 
 ## Template Structure
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │  YAML Frontmatter (Required)                │
 │  - Metadata for machine parsing             │
@@ -313,10 +314,6 @@ Structured MADR's frontmatter enables AI tools to:
 - **Track freshness** via `created`/`updated` timestamps
 - **Scope by context** using `project`, `category`, `tags`
 - **Surface by technology** using `technologies` field
-
-### Plugins
-
-- **[ADR Plugin for Claude Code](https://github.com/modeled-information-format/marketplace/tree/main/plugins/adr)** - Full lifecycle management
 
 ## Resources
 

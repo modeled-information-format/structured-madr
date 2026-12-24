@@ -15,6 +15,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   1.5.0; the other vendored files are byte-identical. In MIF 1.5.0 an ontology
   reference's `version` may be the word `latest`, the version of the definition
   loaded for that id, so `mode: mif` accepts it.
+- **[Documentation]**: the site takes the org style standard. It loads the
+  canonical MIF brand stylesheet, is built with Astro 7.5.3 and Starlight
+  0.43.4, and its how-to pages moved from `/guides/` to `/how-to/`; each old
+  address redirects. The name, the smadr.dev domain and the logo are unchanged.
+- **[Repository]**: this repository's own decision records moved from
+  `docs/decisions/NNNN-slug.md` to `docs/adr/ADR-NNN-kebab-title.md`. The
+  Action is unchanged: its `path` default is still `docs/decisions` and its
+  `pattern` default is still `**/*.md`. Each record carries an explicit `id`,
+  so its projected MIF `@id` is the same as before the move. `npm run
+  validate:self` validates them.
+
+- **[MIF Compliance]**: the MIF gate (`mif-validate.js`, so `mode: mif` of
+  the Action and `npm run validate:mif`) and the authoring hook
+  `check-adr-mif.sh` skip a file named `README.md`. A folder index is not a
+  record. A folder that holds nothing else still fails the gate.
+
+### Added
+
+- **[Repository]**: `SECURITY.md`, `.editorconfig`, a markdownlint
+  configuration and the org `style-gate` check on pull requests.
 
 ## [2.0.0] - 2026-10-08
 

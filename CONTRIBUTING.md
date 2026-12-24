@@ -63,7 +63,7 @@ If you're building tools that work with Structured MADR:
 
 Use conventional commit format:
 
-```
+```text
 type(scope): description
 
 [optional body]
@@ -72,6 +72,7 @@ type(scope): description
 ```
 
 Types:
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -117,6 +118,17 @@ npx ajv validate -s schemas/structured-madr.schema.json -d examples/*.md --spec=
 
 # Or use any JSON Schema validator
 ```
+
+This repository's own decision records live in `docs/adr/`. Validate them with
+the repository's validator:
+
+```bash
+npm ci
+npm run validate:self
+```
+
+`npm run validate` on its own reads the format's default folder,
+`docs/decisions`, which this repository does not have.
 
 ## Release Process
 

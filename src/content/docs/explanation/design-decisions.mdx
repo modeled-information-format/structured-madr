@@ -3,7 +3,7 @@ title: "Design Decisions"
 description: "Key design decisions behind the Structured MADR specification"
 ---
 
-This page summarizes the architectural decisions that shaped Structured MADR. Each decision is documented as a formal ADR in the project's [`docs/decisions/`](https://github.com/modeled-information-format/structured-madr/tree/main/docs/decisions) directory, following the Structured MADR format itself (dogfooding).
+This page summarizes the architectural decisions that shaped Structured MADR. Each decision is documented as a formal ADR in the project's [`docs/adr/`](https://github.com/modeled-information-format/structured-madr/tree/main/docs/adr) directory, following the Structured MADR format itself (dogfooding).
 
 ## Why YAML Frontmatter
 
@@ -52,6 +52,7 @@ This categorization also forces authors to think more carefully about trade-offs
 Structured MADR is designed as an extension of MADR, not a replacement. The section structure deliberately mirrors MADR conventions so that teams familiar with MADR can adopt Structured MADR with minimal adjustment.
 
 Key compatibility decisions:
+
 - Section headings match MADR naming conventions
 - Status values (`proposed`, `accepted`, `deprecated`, `superseded`) are the same as MADR
 - The overall flow (Context, Drivers, Options, Decision, Consequences) follows MADR ordering
@@ -80,6 +81,7 @@ Specification adoption correlates directly with tooling availability. Without ea
 The GitHub Action was chosen as the primary distribution mechanism because GitHub Actions is the dominant CI platform for open-source projects. The action uses a composite design with a Node.js validator, leveraging the `ajv` library for JSON Schema validation and custom logic for body structure checks.
 
 Key design choices:
+
 - **Composite action** over Docker for faster startup and simpler maintenance
 - **Node.js runtime** for cross-platform compatibility and rich JSON Schema support via ajv
 - **Configurable inputs** for path, pattern, schema, strictness, and failure behavior

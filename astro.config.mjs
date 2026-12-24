@@ -4,11 +4,18 @@ import starlightLlmsTxt from "starlight-llms-txt";
 
 export default defineConfig({
   site: "https://smadr.dev",
+  // The how-to pages were published under /guides/ until the docs folders took
+  // the org's Diataxis names. Each old address still resolves.
+  redirects: {
+    "/guides/ci-validation": "/how-to/ci-validation/",
+    "/guides/local-validation": "/how-to/local-validation/",
+    "/guides/ai-integration": "/how-to/ai-integration/",
+  },
   integrations: [
     starlight({
       plugins: [starlightLlmsTxt()],
       title: "Structured MADR",
-      customCss: ["./src/styles/mif-brand.css"],
+      customCss: ["./src/styles/mif-brand.css", "./src/styles/site.css"],
       logo: {
         light: "./src/assets/logo-light.svg",
         dark: "./src/assets/logo-dark.svg",
@@ -36,11 +43,11 @@ export default defineConfig({
         {
           label: "How-to Guides",
           items: [
-            { label: "Set Up CI Validation", slug: "guides/ci-validation" },
-            { label: "Validate Locally", slug: "guides/local-validation" },
+            { label: "Set Up CI Validation", slug: "how-to/ci-validation" },
+            { label: "Validate Locally", slug: "how-to/local-validation" },
             {
               label: "Integrate with AI Tools",
-              slug: "guides/ai-integration",
+              slug: "how-to/ai-integration",
             },
           ],
         },
@@ -101,13 +108,12 @@ export default defineConfig({
           items: [
             { label: "MIF home", link: "https://modeled-information-format.github.io/" },
             { label: "Ecosystem docs", link: "https://modeled-information-format.github.io/docs/" },
-            { label: "Research harness", link: "https://modeled-information-format.github.io/research-harness-template/" },
-            { label: "Ontology corpus", link: "https://modeled-information-format.github.io/ontologies/" },
-            { label: "mif-docs plugin", link: "https://modeled-information-format.github.io/mif-docs-plugin/" },
-            { label: "Plugin marketplace", link: "https://modeled-information-format.github.io/claude-code-plugins/" },
             { label: "mif-rs", link: "https://modeled-information-format.github.io/mif-rs/" },
             { label: "mif-release", link: "https://modeled-information-format.github.io/mif-release/" },
             { label: "mif-retrieval", link: "https://modeled-information-format.github.io/mif-retrieval/" },
+            { label: "mif-docs", link: "https://modeled-information-format.github.io/mif-docs-plugin/" },
+            { label: "Ontology corpus", link: "https://modeled-information-format.github.io/ontologies/" },
+            { label: "Plugin marketplace", link: "https://modeled-information-format.github.io/claude-code-plugins/" },
             { label: "Specification (mif-spec.dev)", link: "https://mif-spec.dev/" },
           ],
         },

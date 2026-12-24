@@ -13,7 +13,7 @@
 
 import { readFileSync, existsSync, appendFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { globSync } from "glob";
 import yaml from "yaml";
 import Ajv2020 from "ajv/dist/2020.js";
@@ -129,7 +129,8 @@ function main() {
     process.exit(2);
   }
 
-  const files = globSync(join(adrPath, pattern), { nodir: true });
+  // A folder index (README.md) is not a record.
+  const files = globSync(join(adrPath, pattern), { nodir: true }).filter((f) => basename(f) !== "README.md");
   console.log(`MIF conformance gate: level ${level}, ${files.length} ADR(s) under ${adrPath}`);
 
   // Fail-closed: a gate that matches no ADRs must not report success. An empty

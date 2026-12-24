@@ -29,6 +29,8 @@ case "$file" in
 esac
 
 base=$(basename "$file")
+# A folder index is not a record.
+[ "$base" = "README.md" ] && exit 0
 # Pick a validator that actually exists: the installed plugin's copy
 # (CLAUDE_PLUGIN_ROOT) when present, else this repo's new or legacy path. If none
 # is found, this advisory hook stays silent rather than erroring.
