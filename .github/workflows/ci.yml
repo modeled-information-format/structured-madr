@@ -125,7 +125,8 @@ jobs:
       - name: Validate project ADRs
         uses: ./
         with:
-          path: docs/decisions
+          path: docs/adr
+          pattern: "ADR-*.md"
           strict: 'false'
 
   validate-examples:
@@ -166,4 +167,5 @@ jobs:
         uses: ./
         with:
           mode: mif
-          path: docs/decisions
+          path: docs/adr
+          pattern: "ADR-*.md"

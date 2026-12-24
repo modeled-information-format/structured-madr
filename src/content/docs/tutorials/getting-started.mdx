@@ -119,6 +119,7 @@ After implementation, add an audit entry:
 ```
 
 Each audit entry records:
+
 - The date of the audit
 - Whether the implementation is compliant
 - Specific findings mapped to files and line numbers
@@ -128,7 +129,7 @@ Each audit entry records:
 
 Use a consistent numbering scheme. The recommended pattern is:
 
-```
+```text
 docs/decisions/
   0001-use-postgresql-for-storage.md
   0002-adopt-rest-api-pattern.md
@@ -140,6 +141,6 @@ Use zero-padded four-digit numbers to keep files sorted correctly.
 ## Next Steps
 
 - [Write your first ADR](/tutorials/first-adr) with a step-by-step walkthrough
-- [Set up CI validation](/guides/ci-validation) to catch formatting errors automatically
-- [Validate locally](/guides/local-validation) before pushing changes
-- [Integrate with AI tools](/guides/ai-integration) to get the most from your structured metadata
+- [Set up CI validation](/how-to/ci-validation/) to catch formatting errors automatically
+- [Validate locally](/how-to/local-validation/) before pushing changes
+- [Integrate with AI tools](/how-to/ai-integration/) to get the most from your structured metadata
