@@ -42,7 +42,7 @@ Structured MADR addresses these gaps while remaining fully human-readable and co
 
 ```bash
 curl -O https://raw.githubusercontent.com/modeled-information-format/structured-madr/main/templates/template.md
-mv template.md docs/adr/0001-your-decision.md
+mv template.md docs/decisions/0001-your-decision.md
 ```
 
 ### 2. Fill in the Frontmatter
@@ -313,10 +313,6 @@ Structured MADR's frontmatter enables AI tools to:
 - **Track freshness** via `created`/`updated` timestamps
 - **Scope by context** using `project`, `category`, `tags`
 - **Surface by technology** using `technologies` field
-
-### Plugins
-
-- **[ADR Plugin for Claude Code](https://github.com/modeled-information-format/marketplace/tree/main/plugins/adr)** - Full lifecycle management
 
 ## Resources
 

@@ -417,19 +417,6 @@ Claude Code can then:
 * Follow `related` links to understand decision chains
 * Read audit sections to verify implementation compliance
 
-### ADR Plugin for Claude Code
-
-[Section titled “ADR Plugin for Claude Code”](#adr-plugin-for-claude-code)
-
-The [ADR Plugin for Claude Code](https://github.com/modeled-information-format/marketplace/tree/main/plugins/adr) provides full lifecycle management of Structured MADR documents:
-
-* Create new ADRs from templates
-* Search and filter existing decisions
-* Update status and audit entries
-* Validate documents against the schema
-
-Install the plugin to give Claude Code native commands for ADR management.
-
 ### GitHub Copilot
 
 [Section titled “GitHub Copilot”](#github-copilot)
@@ -450,7 +437,7 @@ GitHub Copilot can use your ADRs as context when suggesting code. Structured fro
 
 **Recommended setup**: Add your ADR directory to Cursor’s context with a `.cursorrules` file:
 
-```plaintext
+```text
 When making architectural decisions, reference existing ADRs in docs/decisions/.
 ADRs use Structured MADR format with YAML frontmatter containing status, tags,
 technologies, and related fields.

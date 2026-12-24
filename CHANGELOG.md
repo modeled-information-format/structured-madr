@@ -22,7 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **[Repository]**: this repository's own decision records moved from
   `docs/decisions/NNNN-slug.md` to `docs/adr/ADR-NNN-kebab-title.md`. The
   Action is unchanged: its `path` default is still `docs/decisions` and its
-  `pattern` default is still `**/*.md`.
+  `pattern` default is still `**/*.md`. Each record carries an explicit `id`,
+  so its projected MIF `@id` is the same as before the move. `npm run
+  validate:self` validates them.
 
 ### Added
 

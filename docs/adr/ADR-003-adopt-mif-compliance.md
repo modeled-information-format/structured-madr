@@ -2,6 +2,7 @@
 title: "Adopt MIF Compliance (selectable L1/L2/L3)"
 description: "Make every structured-MADR ADR MIF-conformant at a user-selected level, with MIF authored in frontmatter and validated as a derived JSON-LD projection by a plugin homed in .github."
 type: adr
+id: 3d45a936-136e-54e6-bd1c-81f9beb7816c
 category: architecture
 tags:
   - mif
@@ -226,7 +227,8 @@ selectable in `.github/config.yml`.
 | Record moved from `docs/decisions/0003-adopt-mif-compliance.md` to follow the org style standard | `docs/adr/ADR-003-adopt-mif-compliance.md` | n/a | compliant |
 | `related` and the Related Decisions links name the renamed ADR-0001 and ADR-0002 files | `docs/adr/ADR-003-adopt-mif-compliance.md` | n/a | compliant |
 | `adrPath` is `docs/adr`; the CI MIF gate passes `path: docs/adr` and `pattern: "ADR-*.md"`. The validator's `docs/decisions` default is unchanged | `.github/config.yml`, `.github/workflows/ci.yml` | n/a | compliant |
+| Frontmatter `id` added, equal to the MIF `@id` projected from the earlier file name, so the projected `@id` (`urn:mif:3d45a936-136e-54e6-bd1c-81f9beb7816c`) is the same before and after the move | `docs/adr/ADR-003-adopt-mif-compliance.md` | n/a | compliant |
 
-**Summary:** A move and a rename, with the links between records updated. The decision is unchanged. A record with no `id` in its frontmatter takes its projected MIF `@id` from its file name, so the projected `@id` of each of this repository's three records changes with the rename.
+**Summary:** A move and a rename, with the links between records updated. The decision is unchanged. A record with no `id` in its frontmatter takes its projected MIF `@id` from its file name, so each of this repository's three records now carries an explicit `id` that keeps its projected `@id` as it was.
 
 **Action Required:** None

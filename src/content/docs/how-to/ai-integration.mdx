@@ -45,22 +45,11 @@ Filter by the `technologies` and `tags` frontmatter fields to find related decis
 ```
 
 Claude Code can then:
+
 - Search ADRs by `technologies` field to find decisions about specific tools
 - Check `status` to know which decisions are active vs. deprecated
 - Follow `related` links to understand decision chains
 - Read audit sections to verify implementation compliance
-
-### ADR Plugin for Claude Code
-
-The [ADR Plugin for Claude Code](https://github.com/modeled-information-format/marketplace/tree/main/plugins/adr)
-provides full lifecycle management of Structured MADR documents:
-
-- Create new ADRs from templates
-- Search and filter existing decisions
-- Update status and audit entries
-- Validate documents against the schema
-
-Install the plugin to give Claude Code native commands for ADR management.
 
 ### GitHub Copilot
 
@@ -68,6 +57,7 @@ GitHub Copilot can use your ADRs as context when suggesting code. Structured fro
 helps Copilot understand which decisions apply to the file being edited.
 
 **Tips for Copilot integration**:
+
 - Keep ADRs in a well-known directory (`docs/decisions/`)
 - Use descriptive `tags` and `technologies` values that match your codebase terminology
 - Ensure `status` is current so Copilot does not reference deprecated decisions
@@ -79,7 +69,7 @@ frontmatter improves Cursor's ability to surface relevant decisions.
 
 **Recommended setup**: Add your ADR directory to Cursor's context with a `.cursorrules` file:
 
-```
+```text
 When making architectural decisions, reference existing ADRs in docs/decisions/.
 ADRs use Structured MADR format with YAML frontmatter containing status, tags,
 technologies, and related fields.

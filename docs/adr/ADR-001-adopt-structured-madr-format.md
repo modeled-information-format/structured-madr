@@ -2,6 +2,7 @@
 title: "Adopt Structured MADR Format for Project Documentation"
 description: "Decision to use the Structured MADR format for documenting architectural decisions within this project, demonstrating dogfooding and serving as exemplars."
 type: adr
+id: d3596c21-1618-5b2a-ac84-efe6707a1b4c
 category: documentation
 tags:
   - adr
@@ -241,6 +242,7 @@ Mitigations for increased effort:
 | Record moved from `docs/decisions/0001-adopt-structured-madr-format.md` to follow the org style standard | `docs/adr/ADR-001-adopt-structured-madr-format.md` | - | compliant |
 | `related` and the Related Decisions link name the renamed ADR-0002 file | `docs/adr/ADR-001-adopt-structured-madr-format.md` | - | compliant |
 | The Decision section's storage clause (`docs/decisions/`, `{NUMBER}-{slug}.md`) is left as written; this repository's records now follow `docs/adr/ADR-NNN-kebab-title.md`, stated in the folder index | `docs/adr/README.md` | - | compliant |
+| Frontmatter `id` added, equal to the MIF `@id` projected from the earlier file name, so the projected `@id` (`urn:mif:d3596c21-1618-5b2a-ac84-efe6707a1b4c`) is the same before and after the move | `docs/adr/ADR-001-adopt-structured-madr-format.md` | - | compliant |
 
 **Summary:** A move and a rename, with the links between records updated. The decision to write this project's records in the Structured MADR format is unchanged. Only its storage clause is replaced, for this repository, by the org style standard. The format's documented default folder for adopters stays `docs/decisions`. Earlier Audit entries cite the earlier paths and are left as written.
 

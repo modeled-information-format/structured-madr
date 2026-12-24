@@ -2,6 +2,7 @@
 title: "Shareable GitHub Action for Structured MADR Validation"
 description: "Decision to create a reusable GitHub Action that validates Structured MADR documents, enabling other projects to enforce format compliance in their CI/CD pipelines."
 type: adr
+id: 6d1920a1-79f4-5ab0-abea-29523b2e6ae3
 category: tooling
 tags:
   - github-actions
@@ -283,6 +284,7 @@ Mitigations for maintenance burden:
 | Record moved from `docs/decisions/0002-github-action-validator.md` to follow the org style standard | `docs/adr/ADR-002-github-action-validator.md` | - | compliant |
 | `related` and the Related Decisions link name the renamed ADR-0001 file | `docs/adr/ADR-002-github-action-validator.md` | - | compliant |
 | The Action's `path` default (`docs/decisions`) and `pattern` default are unchanged; this repository's own CI passes `path: docs/adr` and `pattern: "ADR-*.md"` | `action.yml`, `.github/workflows/ci.yml` | - | compliant |
+| Frontmatter `id` added, equal to the MIF `@id` projected from the earlier file name, so the projected `@id` (`urn:mif:6d1920a1-79f4-5ab0-abea-29523b2e6ae3`) is the same before and after the move | `docs/adr/ADR-002-github-action-validator.md` | - | compliant |
 
 **Summary:** A move and a rename, with the links between records updated. The decision is unchanged, and so are the Action's inputs, defaults and behaviour.
 

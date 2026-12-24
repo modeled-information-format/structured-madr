@@ -29,7 +29,8 @@ Until 2026-12-24 these records were at `docs/decisions/` and named
 ADR-001's Decision section states that earlier rule, and the dated Audit entries
 written before the move cite the earlier paths. Both are left as written: they
 record what was true on their date. Each record carries a 2026-12-24 Audit
-entry for the move. The headings inside the records keep the four-digit form
+entry for the move, and an `id` in its frontmatter that keeps its projected
+MIF `@id` the same as it was under the earlier file name. The headings inside the records keep the four-digit form
 (`ADR-0001`) they were accepted with.
 
 The CI jobs `Validate Project ADRs` and `Validate MIF Conformance` read this
