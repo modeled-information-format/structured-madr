@@ -12,7 +12,7 @@ tags:
   - plugin
 status: accepted
 created: 2026-06-26
-updated: 2026-12-24
+updated: 2026-12-30
 author: zircote
 project: structured-madr
 technologies:
