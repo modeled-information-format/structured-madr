@@ -1,7 +1,7 @@
 {
-  "source": "https://mif-spec.dev/schema/1.7.0/",
-  "mifSpecVersion": "1.7.0",
-  "note": "Vendored verbatim from the immutable MIF 1.7.0 release mirror; consumer-only. CI vendor-check fails if any file drifts from sha256, or if .github/config.yml's mifVersion disagrees with mifSpecVersion.",
+  "source": "https://mif-spec.dev/schema/1.8.0/",
+  "mifSpecVersion": "1.8.0",
+  "note": "Vendored verbatim from the immutable MIF 1.8.0 release mirror; consumer-only. CI vendor-check fails if any file drifts from sha256, or if .github/config.yml's mifVersion disagrees with mifSpecVersion.",
   "files": [
     {
       "path": ".github/schema/mif.schema.json",
@@ -30,13 +30,13 @@
     {
       "path": ".github/schema/ontology/ontology.schema.json",
       "upstream": "ontology/ontology.schema.json",
-      "sha256": "16c4b3e0028040c33b9e04518b20c28bf4a6668070e01ab3d8f8c30b70171cb5",
+      "sha256": "007d53fcf00c793038aae0069ac8076098aa730afca0ec2cd0ef4d1032ef6790",
       "verbatim": true
     },
     {
       "path": ".github/schema/ontology/ontology.context.jsonld",
       "upstream": "ontology/ontology.context.jsonld",
-      "sha256": "f4a33cd4f22f4ba29bc58ef89e35131d6c3c66af1b6ac212521c1b5ec0745860",
+      "sha256": "54059280c88727a6453a36bc58be613823b3744dbc8f35498f136b8dcde4d87d",
       "verbatim": true
     }
   ]

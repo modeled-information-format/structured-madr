@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **[MIF Compliance]**: the vendor pin moved from MIF 1.7.0 to **1.8.0**. Only the
+  vendored ontology schema and its context changed: a relationship can have
+  `phrases`. `config.yml` `mifVersion` is 1.8.0. Set `mifVersion` to 1.8.0 in your
+  own `config.yml`, or the gate warns. No record becomes valid or invalid.
 - **[MIF Compliance]**: the vendor pin moved from MIF 1.5.0 to **1.7.0**. All
   vendored files except `definitions/entity-reference.schema.json` changed and come
   from the `https://mif-spec.dev/schema/1.7.0/` mirror, and `config.yml`
