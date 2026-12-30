@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **[MIF Compliance]**: the vendor pin moved from MIF 1.5.0 to **1.7.0**. All
+  vendored files except `definitions/entity-reference.schema.json` changed and come
+  from the `https://mif-spec.dev/schema/1.7.0/` mirror, and `config.yml`
+  `mifVersion` is 1.7.0. Set `mifVersion` to 1.7.0 in your own `config.yml`, or the
+  gate warns. The record schema only adds optional fields under `provenance`:
+  `wasRevisionOf`, `invalidatedAtTime` and `statements`. A record stays valid
+  unless it already uses one of these names in another form.
 - **[MIF Compliance]**: the vendor pin moved from MIF 1.4.2 to **1.5.0**.
   `mif.schema.json` is re-vendored from the immutable
   `https://mif-spec.dev/schema/1.5.0/` mirror and `config.yml` `mifVersion` is

@@ -1,12 +1,12 @@
 {
-  "source": "https://mif-spec.dev/schema/1.5.0/",
-  "mifSpecVersion": "1.5.0",
-  "note": "Vendored verbatim from the immutable MIF 1.5.0 release mirror; consumer-only. CI vendor-check fails if any file drifts from sha256, or if .github/config.yml's mifVersion disagrees with mifSpecVersion.",
+  "source": "https://mif-spec.dev/schema/1.7.0/",
+  "mifSpecVersion": "1.7.0",
+  "note": "Vendored verbatim from the immutable MIF 1.7.0 release mirror; consumer-only. CI vendor-check fails if any file drifts from sha256, or if .github/config.yml's mifVersion disagrees with mifSpecVersion.",
   "files": [
     {
       "path": ".github/schema/mif.schema.json",
       "upstream": "mif.schema.json",
-      "sha256": "095e9ddab88ed538d45b57db50c733cd6aef8648c7e92a56fe3ba4627e7b23fc",
+      "sha256": "f5ca3581d94bcb1e6901e6fbcb14632bb69656ae26f5329945a1ee020c6b29c2",
       "verbatim": true
     },
     {
@@ -18,25 +18,25 @@
     {
       "path": ".github/schema/citation.schema.json",
       "upstream": "citation.schema.json",
-      "sha256": "eb4cf77f64b249d0ef9a4c8c5c5286119c0204a9815598ac95ff715cc7d21968",
+      "sha256": "2430452ff0b635648caeb5a75c3be3ac17b74fa20c442aa237f0493a72f36ea7",
       "verbatim": true
     },
     {
       "path": ".github/schema/context.jsonld",
       "upstream": "context.jsonld",
-      "sha256": "53f7a6b78a9f34f4dea0a7a865dabffedb032c4109eba5c195410b005b25da4b",
+      "sha256": "a2b45488ebdc3221646ac41c6ad661b36da3ebff64a7c9f2127f3d2dade5c3aa",
       "verbatim": true
     },
     {
       "path": ".github/schema/ontology/ontology.schema.json",
       "upstream": "ontology/ontology.schema.json",
-      "sha256": "75bda329b2e673806b8ccbfb48349b06b64b69521954b4f5de175c1525dad59c",
+      "sha256": "16c4b3e0028040c33b9e04518b20c28bf4a6668070e01ab3d8f8c30b70171cb5",
       "verbatim": true
     },
     {
       "path": ".github/schema/ontology/ontology.context.jsonld",
       "upstream": "ontology/ontology.context.jsonld",
-      "sha256": "33ef4b2b7001924f29d69030aff2bc704e87abe32e1d3b1dac48f90e829aa212",
+      "sha256": "f4a33cd4f22f4ba29bc58ef89e35131d6c3c66af1b6ac212521c1b5ec0745860",
       "verbatim": true
     }
   ]
