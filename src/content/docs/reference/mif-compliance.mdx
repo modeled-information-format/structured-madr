@@ -58,7 +58,7 @@ collections are validated only when present.
 | Frontmatter | MIF field |
 |-------------|-----------|
 | `title`, `created`, `updated`, `description`, `tags` | `title`, `created`, `modified`, `summary`, `tags` |
-| `category` | `namespace` = `_semantic/decisions/<category-slug>` |
+| `category` | `namespace` = `semantic/decisions/<category-slug>` |
 | `technologies` | `entities[]` (EntityReference, `Technology`) |
 | `related` | `relationships[] {type: relates-to, target: /decisions/<file>}` |
 | `x-superseded-by` | `relationships[] {type: supersedes, target: /decisions/<file>}` |
@@ -68,6 +68,10 @@ collections are validated only when present.
 You may also author MIF-native keys (`conceptType`, `namespace`, `relationships`,
 `entities`, `temporal`, `provenance`, `citations`, `id`) directly in frontmatter to
 override the derivation; they are deep-validated against the MIF schema after projection.
+
+A `namespace` that you state is kept as you wrote it. The older spelling with an
+underscore before the base type, such as `_semantic/decisions/api`, stays valid and
+means the same as `semantic/decisions/api`.
 
 ## Run the gate
 

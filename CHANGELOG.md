@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **[MIF Compliance]**: a derived namespace has no underscore before its base type.
+  A record with no `namespace` of its own now projects to
+  `semantic/decisions/<category-slug>` (was `_semantic/decisions/<category-slug>`).
+  A record that states its own `namespace` keeps it as it is written, and both
+  spellings stay valid and mean the same. If you select projected records by their
+  namespace, match both spellings.
+- **[MIF Compliance]**: the ADR-typing ontology has version **0.2.0**, which declares
+  `semantic` in place of `_semantic`. A record projected with the ontology enabled
+  names 0.2.0. Version 0.1.0 is unchanged and stays in the repository.
 - **[MIF Compliance]**: the vendor pin moved from MIF 1.8.0 to **1.9.0**. The record
   schema now checks `validFrom` and `validUntil` in the `metadata` of a relationship: each
   is a date-time with a zone, or null. A record with another form there, such as the

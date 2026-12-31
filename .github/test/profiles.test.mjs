@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import yaml from "yaml";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const S = join(here, "..", "schema");
@@ -36,7 +37,7 @@ const L1 = {
 };
 const L2 = {
   ...L1,
-  namespace: "_semantic/decisions/architecture",
+  namespace: "semantic/decisions/architecture",
   modified: "2026-01-04T00:00:00Z",
   tags: ["rust", "language-choice"],
   temporal: { recordedAt: "2025-12-28T00:00:00Z" },
@@ -73,6 +74,8 @@ check("L3 vs level-3", P[3], L3, true);
 console.log("Monotonic: higher objects also satisfy lower profiles");
 check("L2 vs level-1", P[1], L2, true);
 check("L3 vs level-2", P[2], L3, true);
+console.log("Both spellings of a namespace are read: the older one, with an underscore, stays valid");
+check("L2 with _semantic/ vs level-2", P[2], { ...L2, namespace: "_semantic/decisions/architecture" }, true);
 console.log("Negative control: a thin object must FAIL a higher profile");
 check("L1 vs level-2 (must fail)", P[2], L1, false);
 check("L2 vs level-3 (must fail)", P[3], L2, false);
@@ -119,6 +122,41 @@ console.log("Projector: memoryType, aliases, superseded-by");
   ok("replaced slug id lands in aliases", JSON.stringify(mt.aliases) === JSON.stringify(["0001-use-rust"]));
   const sup = projectAdr({ ...base, "x-superseded-by": "0002-x" }, "Body.", { level: 2, filename: "0001-use-rust.md" });
   ok("x-superseded-by projects as superseded-by", sup.relationships?.[0]?.type === "superseded-by");
+}
+
+console.log("Projector: a derived namespace has no underscore, and a stated one is kept as written");
+{
+  const { projectAdr } = await import("../bin/mif-project.js");
+  const eq = (label, got, want) => {
+    if (got === want) console.log(`  ok   ${label}`);
+    else { fail++; console.log(`  FAIL ${label}: got ${got}, want ${want}`); }
+  };
+  const base = { id: "0001-use-rust", project: "subcog", created: "2025-12-28" };
+  const opts = { level: 2, filename: "0001-use-rust.md" };
+  eq("with a category", projectAdr({ ...base, category: "Data Storage" }, "Body.", opts).namespace, "semantic/decisions/data-storage");
+  eq("without a category", projectAdr(base, "Body.", opts).namespace, "semantic/decisions");
+  eq("stated, older spelling", projectAdr({ ...base, category: "x", namespace: "_semantic/decisions/kept" }, "Body.", opts).namespace, "_semantic/decisions/kept");
+  eq("stated, new spelling", projectAdr({ ...base, category: "x", namespace: "semantic/decisions/kept" }, "Body.", opts).namespace, "semantic/decisions/kept");
+  const derived = projectAdr({ ...base, category: "Data Storage" }, "Body.", opts);
+  eq("a derived namespace passes level-2", P[2](derived), true);
+}
+
+console.log("Ontology: the version that a record names exists, is valid, and declares semantic");
+{
+  const { projectAdr, ONTOLOGY_VERSION } = await import("../bin/mif-project.js");
+  const ok = (label, cond) => { if (cond) console.log(`  ok   ${label}`); else { fail++; console.log(`  FAIL ${label}`); } };
+  const typed = projectAdr({ id: "0001-use-rust", created: "2025-12-28" }, "Body.", { level: 2, filename: "0001-use-rust.md", ontologyEnabled: true });
+  ok("a typed record names that version", typed.ontology?.id === "structured-madr" && typed.ontology?.version === ONTOLOGY_VERSION);
+  const file = join(here, "..", "ontologies", "structured-madr", `${ONTOLOGY_VERSION}.yaml`);
+  const doc = yaml.parse(readFileSync(file, "utf8"));
+  ok("the file states the same version", doc.ontology?.version === ONTOLOGY_VERSION);
+  const validOntology = ajv.compile(load("ontology/ontology.schema.json"));
+  const valid = validOntology(doc);
+  if (!valid) console.log(validOntology.errors?.slice(0, 3));
+  ok("the file fits the vendored ontology schema", valid);
+  const roots = Object.keys(doc.namespaces || {});
+  ok("it declares semantic, and no root with an underscore", roots.includes("semantic") && !roots.some((r) => r.startsWith("_")));
+  ok("decisions is under semantic", Boolean(doc.namespaces?.semantic?.children?.decisions));
 }
 
 console.log(fail === 0 ? "\nSPIKE PASS" : `\nSPIKE FAIL (${fail})`);
