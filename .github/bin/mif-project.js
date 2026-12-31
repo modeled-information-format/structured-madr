@@ -24,6 +24,9 @@ export function uuidV5(name, namespace) {
 // `0001-use-rust` ADRs do not share an id.
 export const MIF_NAMESPACE = uuidv5("https://mif-spec.dev", uuidv5.URL);
 
+// The version of .github/ontologies/structured-madr/ that a projected record names.
+export const ONTOLOGY_VERSION = "0.2.0";
+
 // MIF 1.4.0+ (spec §6.1): a concept @id is urn:mif:<uuid>. A frontmatter `id`
 // that already holds a UUID (bare, `urn:mif:`, `urn:uuid:`, or `{...}`) is used
 // as is, lowercased. Anything else becomes a deterministic UUIDv5 of the id the
@@ -114,7 +117,7 @@ export function projectAdr(fm, body, opts = {}) {
   // ---- Level 2 (standard) ----
   obj.namespace =
     f.namespace ||
-    `_semantic/decisions${f.category ? "/" + slugify(f.category) : ""}`;
+    `semantic/decisions${f.category ? "/" + slugify(f.category) : ""}`;
   obj.modified = toDateTime(f.updated || f.created);
   if (Array.isArray(f.tags) && f.tags.length) obj.tags = f.tags;
   obj.temporal = { recordedAt: toDateTime(f.created) };
@@ -149,7 +152,7 @@ export function projectAdr(fm, body, opts = {}) {
   }
 
   if (opts.ontologyEnabled) {
-    obj.ontology = { id: "structured-madr", version: "0.1.0" };
+    obj.ontology = { id: "structured-madr", version: ONTOLOGY_VERSION };
     obj.entity = { name: f.title || slug, entity_type: "adr" };
   }
   if (level === 2) return obj;

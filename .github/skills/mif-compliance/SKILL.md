@@ -15,7 +15,7 @@ JSON-LD; you fill frontmatter, and the projector assembles + validates it.
 
 - **Level 1 (core):** every ADR — `@id` (`urn:mif:<uuid>`; a UUIDv5 when the ADR has no UUID `id`), `conceptType` (semantic),
   `content` (the body), `created`, `title`. Already satisfied by a valid ADR.
-- **Level 2 (standard, default):** adds `namespace` (derived `_semantic/decisions/<category>`),
+- **Level 2 (standard, default):** adds `namespace` (derived `semantic/decisions/<category>`),
   `modified` (from `updated`), `temporal`. Relationships and entities are derived and
   validated **only when present**.
 - **Level 3 (full):** adds `provenance` (from author/project) and `temporal.validFrom`.
@@ -29,7 +29,7 @@ collections are validated only when present.
 | You write (frontmatter) | Becomes (MIF) |
 |---|---|
 | `title`, `created`, `updated`, `description`, `tags` | `title`, `created`, `modified`, `summary`, `tags` |
-| `category` | `namespace` = `_semantic/decisions/<category-slug>` |
+| `category` | `namespace` = `semantic/decisions/<category-slug>` |
 | `technologies: [rust, tokio]` | `entities[]` (EntityReference, entityType Technology) |
 | `related: [0002-foo.md]` | `relationships[] {type: relates-to, target: /decisions/0002-foo.md}` |
 | `x-superseded-by: 0009-new.md` | `relationships[] {type: supersedes, target: /decisions/0009-new.md}` |
@@ -39,6 +39,10 @@ collections are validated only when present.
 You may also author MIF-native keys directly in frontmatter (`conceptType`, `namespace`,
 `relationships`, `entities`, `temporal`, `provenance`, `citations`, `id`) to override the
 derivation; they are deep-validated against the MIF schema after projection.
+
+A `namespace` that the author states is kept as written. Write it without an underscore
+before the base type (`semantic/decisions/api`). The older spelling
+(`_semantic/decisions/api`) stays valid and means the same, so do not rewrite it.
 
 ## Make an ADR conform
 

@@ -1336,7 +1336,7 @@ Edit the one config file, `.github/config.yml`:
 
 ```yaml
 version: 1.0.0
-mifVersion: 1.4.2
+mifVersion: 1.9.0
 mifConformanceLevel: 2   # 1 (core) | 2 (standard, default) | 3 (full)
 adrPath: docs/decisions
 ontologies:
@@ -1360,7 +1360,7 @@ A sparse ADR (no `technologies`, no `related`) still passes every level — opti
 | Frontmatter                                          | MIF field                                                       |
 | ---------------------------------------------------- | --------------------------------------------------------------- |
 | `title`, `created`, `updated`, `description`, `tags` | `title`, `created`, `modified`, `summary`, `tags`               |
-| `category`                                           | `namespace` = `_semantic/decisions/<category-slug>`             |
+| `category`                                           | `namespace` = `semantic/decisions/<category-slug>`              |
 | `technologies`                                       | `entities[]` (EntityReference, `Technology`)                    |
 | `related`                                            | `relationships[] {type: relates-to, target: /decisions/<file>}` |
 | `x-superseded-by`                                    | `relationships[] {type: supersedes, target: /decisions/<file>}` |
@@ -1368,6 +1368,8 @@ A sparse ADR (no `technologies`, no `related`) still passes every level — opti
 | body `[label](https://…)`                            | `citations[]` (Level 3)                                         |
 
 You may also author MIF-native keys (`conceptType`, `namespace`, `relationships`, `entities`, `temporal`, `provenance`, `citations`, `id`) directly in frontmatter to override the derivation; they are deep-validated against the MIF schema after projection.
+
+A `namespace` that you state is kept as you wrote it. The older spelling with an underscore before the base type, such as `_semantic/decisions/api`, stays valid and means the same as `semantic/decisions/api`.
 
 ## Run the gate
 
@@ -1404,7 +1406,7 @@ MIF 1.4.0+ requires a concept `@id` of the form `urn:mif:<uuid>`. The projector 
 
 [Section titled “Vendored schemas”](#vendored-schemas)
 
-`.github/schema/` is vendored verbatim from the immutable MIF 1.4.2 release mirror (`https://mif-spec.dev/schema/1.4.2/`); `.github/VENDOR.lock` pins `mifSpecVersion` and a per-file SHA-256, and `config.yml`’s `mifVersion` must match it. A `vendor-check` CI gate fails if any vendored file drifts. Do not hand-edit vendored schemas — re-vendor and regenerate the lock.
+`.github/schema/` is vendored verbatim from the immutable MIF 1.9.0 release mirror (`https://mif-spec.dev/schema/1.9.0/`); `.github/VENDOR.lock` pins `mifSpecVersion` and a per-file SHA-256, and `config.yml`’s `mifVersion` must match it. A `vendor-check` CI gate fails if any vendored file drifts. Do not hand-edit vendored schemas — re-vendor and regenerate the lock.
 
 # Schema
 

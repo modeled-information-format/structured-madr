@@ -131,7 +131,7 @@
     },
     "namespace": {
       "type": "string",
-      "description": "MIF: hierarchical namespace. If absent, derived as _semantic/decisions/<category-slug>.",
+      "description": "MIF: hierarchical namespace. If absent, derived as semantic/decisions/<category-slug>.",
       "pattern": "^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$"
     },
     "summary": {
