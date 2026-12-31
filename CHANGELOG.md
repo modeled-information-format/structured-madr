@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **[MIF Compliance]**: the vendor pin moved from MIF 1.8.0 to **1.9.0**. The record
+  schema now checks `validFrom` and `validUntil` in the `metadata` of a relationship: each
+  is a date-time with a zone, or null. A record with another form there, such as the
+  bare date `2026-01-01`, is no longer valid. The ontology schema can hold more about
+  relationships. `config.yml` `mifVersion` is 1.9.0. Set `mifVersion` to 1.9.0 in your own
+  `config.yml`, or the gate warns.
 - **[MIF Compliance]**: the vendor pin moved from MIF 1.7.0 to **1.8.0**. Only the
   vendored ontology schema and its context changed: a relationship can have
   `phrases`. `config.yml` `mifVersion` is 1.8.0. Set `mifVersion` to 1.8.0 in your
